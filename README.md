@@ -42,7 +42,7 @@ I opened the Kali terminal and ran `sudo apt update` to refresh the system's pac
 sudo apt update
 ```
 
-![Updating the package information with sudo apt update](images/01-apt-update.png)
+![Updating the package information with sudo apt update](01-apt-update.png)
 
 ### Step 2: Create the working folders
 
@@ -55,7 +55,7 @@ mkdir http-server
 cd http-server
 ```
 
-![Creating the lab and http-server folders](images/02-mkdir.png)
+![Creating the lab and http-server folders](02-mkdir.png)
 
 ### Step 3: Create and check the test page
 
@@ -66,7 +66,7 @@ echo "<html><body><h1>Welcome to the Nmap Lab</h1></body></html>" > index.html
 cat index.html
 ```
 
-![Creating index.html and checking its contents with cat](images/03-index-html.png)
+![Creating index.html and checking its contents with cat](03-index-html.png)
 
 ### Step 4: Start the Python HTTP server
 
@@ -76,7 +76,7 @@ I started the server from the `http-server` folder. The terminal showed “Servi
 python3 -m http.server 8000
 ```
 
-![Starting the Python HTTP server on port 8000](images/04-http-server.png)
+![Starting the Python HTTP server on port 8000](04-http-server.png)
 
 ### Step 5: Basic Nmap port scan
 
@@ -86,7 +86,7 @@ From a second terminal I ran a basic scan against the port. Nmap reported port 8
 nmap -p 8000 localhost
 ```
 
-![Basic Nmap scan showing TCP port 8000 as open](images/05-basic-scan.png)
+![Basic Nmap scan showing TCP port 8000 as open](05-basic-scan.png)
 
 > **What is the output?**
 > Port 8000/tcp is shown as **open**, and Nmap labels the service as `http-alt`. This label is only Nmap's guess taken from its services file (port 8000 is commonly used as an alternative HTTP port); it is not a confirmed check of the actual software running there.
@@ -99,7 +99,7 @@ The `-sV` option asks Nmap to probe the service and identify its version. Instea
 nmap -sV -p 8000 localhost
 ```
 
-![Service/version detection identifying the Python HTTP server](images/06-version-sV.png)
+![Service/version detection identifying the Python HTTP server](06-version-sV.png)
 
 ### Step 7: Verbose scan (-v)
 
@@ -109,7 +109,7 @@ The `-v` option runs the same scan but prints more detail while it works. The ve
 nmap -v -p 8000 localhost
 ```
 
-![Verbose scan output showing the scan stages](images/07-verbose-v.png)
+![Verbose scan output showing the scan stages](07-verbose-v.png)
 
 ### Step 8: TCP connect scan (-sT)
 
@@ -119,7 +119,7 @@ The `-sT` option performs a full TCP connect scan, meaning it completes the norm
 nmap -sT -p 8000 localhost
 ```
 
-![TCP connect scan confirming port 8000 is open](images/08-connect-sT.png)
+![TCP connect scan confirming port 8000 is open](08-connect-sT.png)
 
 > **Is there any difference in the output?**
 > Yes, but mostly in the level of detail and the method, not in the final answer. The basic scan only gives the port state plus a service label (`http-alt`). Adding `-sV` adds real service and version detection (SimpleHTTPServer 0.6, Python 3.13.12). The `-v` option does not change the result but shows the scan steps as they happen. The `-sT` option changes the scanning technique (a full TCP connect instead of the default SYN scan) but still returns the same open result. So every method agreed that port 8000 was open — the options just change how much information is shown and how the scan is performed.
@@ -133,7 +133,7 @@ nmap -p 1-100 localhost
 nmap -p 1-1000 localhost
 ```
 
-![Scanning ports 1-100 and 1-1000 on localhost](images/09-port-ranges.png)
+![Scanning ports 1-100 and 1-1000 on localhost](09-port-ranges.png)
 
 ### Step 10: Scan another host (Question 12)
 
@@ -144,7 +144,7 @@ nmap -p 1-100 scanme.nmap.org
 nmap -p 1-1000 scanme.nmap.org
 ```
 
-![Scanning scanme.nmap.org across the 1-100 and 1-1000 port ranges](images/10-scanme.png)
+![Scanning scanme.nmap.org across the 1-100 and 1-1000 port ranges](10-scanme.png)
 
 > **Question 12 – scan one other site (first 100 ports, then 1–1000):**
 > On `scanme.nmap.org`, the 1–100 scan found ports 21/ftp, 22/ssh and 80/http open. The 1–1000 scan returned the same three open ports (they all sit below 100), with the rest filtered. Because the open ports here all fall within the first 100, the wider range did not reveal anything new in this case — but it still confirms that the chosen port range decides how much of the host is actually checked.
@@ -157,7 +157,7 @@ Following the task's suggestion to look at `nmap --help` and try other features,
 nmap -A -p 8000 localhost
 ```
 
-![Aggressive scan (-A) returning version, HTTP script and OS details](images/11-aggressive-A.png)
+![Aggressive scan (-A) returning version, HTTP script and OS details](11-aggressive-A.png)
 
 ---
 
